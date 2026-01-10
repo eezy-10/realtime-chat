@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, Loader2, ArrowRight, Github } from "lucide-react";
+import { Mail, Lock, Loader2, ArrowRight, Github, Chrome } from "lucide-react";
 import AuthLayout from "@/components/auth/AuthLayout";
 import AuthCard from "@/components/auth/AuthCard";
 import { supabase } from "@/lib/supabaseClient";
@@ -29,13 +29,13 @@ export default function LoginPage() {
       setError(error.message);
       setLoading(false);
     } else {
-      router.push("/chat");
+      router.push("/dashboard");
     }
   };
 
-  const signInWithGithub = async () => {
+  const signInWithProvider = async (provider: 'github' | 'google') => {
     await supabase.auth.signInWithOAuth({
-      provider: "github",
+      provider,
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
@@ -120,7 +120,15 @@ export default function LoginPage() {
 
           <button
             type="button"
-            onClick={signInWithGithub}
+            onClick={() => signInWithProvider("google")}
+            className="w-full flex items-center justify-center py-3 px-4 bg-white/5 border border-zinc-800 rounded-2xl text-zinc-300 hover:bg-white/10 transition-all font-medium"
+          >
+            <Chrome className="mr-2" size={20} />
+            Google
+          </button>
+          <button
+            type="button"
+            onClick={() => signInWithProvider("github")}
             className="w-full flex items-center justify-center py-3 px-4 bg-white/5 border border-zinc-800 rounded-2xl text-zinc-300 hover:bg-white/10 transition-all font-medium"
           >
             <Github className="mr-2" size={20} />
@@ -129,7 +137,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-8 text-center text-sm text-zinc-400">
-          Don't have an account?{" "}
+          {"Don't have an account?"}{" "}
           <Link href="/signup" className="font-semibold text-blue-400 hover:text-blue-300 transition-colors">
             Sign up for free
           </Link>

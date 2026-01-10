@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, User, Loader2, ArrowRight, Github } from "lucide-react";
+import { Mail, Lock, User, Loader2, ArrowRight, Github, Chrome } from "lucide-react";
 import AuthLayout from "@/components/auth/AuthLayout";
 import AuthCard from "@/components/auth/AuthCard";
 import { supabase } from "@/lib/supabaseClient";
@@ -42,9 +42,9 @@ export default function SignupPage() {
     }
   };
 
-  const signInWithGithub = async () => {
+  const signInWithProvider = async (provider: 'github' | 'google') => {
     await supabase.auth.signInWithOAuth({
-      provider: "github",
+      provider,
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
@@ -131,9 +131,6 @@ export default function SignupPage() {
           </button>
 
           <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-zinc-800"></div>
-            </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-transparent px-2 text-zinc-500">Or sign up with</span>
             </div>
@@ -141,8 +138,17 @@ export default function SignupPage() {
 
           <button
             type="button"
-            onClick={signInWithGithub}
-            className="w-full flex items-center justify-center py-3 px-4 bg-white/5 border border-zinc-800 rounded-2xl text-zinc-300 hover:bg-white/10 transition-all font-medium"
+            onClick={() => signInWithProvider("google")}
+            className="w-full flex items-center justify-center py-3 px-4 bg-white/5 border border-zinc-800 rounded-2xl text-black transition-all font-medium cursor-pointer hover:bg-black hover:text-white"
+          >
+            <Chrome className="mr-2" size={20} />
+            Google
+          </button>
+
+          <button
+            type="button"
+            onClick={() => signInWithProvider("github")}
+            className="w-full flex items-center justify-center py-3 px-4 bg-white/5 border border-zinc-800 rounded-2xl text-black transition-all font-medium cursor-pointer hover:bg-black hover:text-white"
           >
             <Github className="mr-2" size={20} />
             GitHub
